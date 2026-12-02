@@ -1,13 +1,13 @@
 {
   "name": "spaxh",
-  "version": "1.0.0",
-  "description": "GitHub Action para atualizar o README automaticamente com informações sobre linguagens e ferramentas.",
-  "main": "updateReadme.mjs",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Atualiza automaticamente o README do perfil com linguagens, ferramentas e repositórios recentes.",
   "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "start": "node updateReadme.mjs"
-  },
-  "dependencies": {
-    "node-fetch": "^3.2.0"
   }
 }
