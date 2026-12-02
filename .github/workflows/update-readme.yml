@@ -2,8 +2,21 @@ name: Update README
 
 on:
   schedule:
-    - cron: "0 0 * * *" # Roda todo dia à meia-noite
-  workflow_dispatch: # Permite rodar manualmente
+    - cron: "0 3 * * *" # Todo dia às 00:00 (horário de Brasília)
+  workflow_dispatch: # Permite rodar manualmente pela aba Actions
+  push:
+    branches: [main]
+    paths:
+      - updateReadme.mjs
+      - .github/workflows/update-readme.yml
+
+permissions:
+  contents: write # para commitar o README
+  actions: write # para manter o workflow ativo (ver último passo)
+
+concurrency:
+  group: update-readme
+  cancel-in-progress: true
 
 jobs:
   update-readme:
@@ -11,28 +24,35 @@ jobs:
 
     steps:
       - name: Checkout do repositório
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       - name: Instalar Node.js
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v4
         with:
-          node-version: 16
+          node-version: 22
 
-      - name: Instalar dependências
-        run: npm install
-
-      - name: Executar script
+      - name: Gerar README
+        env:
+          GITHUB_USERNAME: ${{ github.repository_owner }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node updateReadme.mjs
 
-      - name: Configurar Git
+      - name: Commit e push (só se houver mudanças)
         run: |
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "github-actions[bot]@users.noreply.github.com"
-
-      - name: Commit e push das mudanças
-        env:
-          GH_TOKEN: ${{ secrets.GH_TOKEN }}
-        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add README.md
-          git commit -m "Atualizando README automaticamente"
-          git push https://x-access-token:${{ secrets.GH_TOKEN }}@github.com/spaxh/spaxh.git HEAD:main
+          if git diff --cached --quiet; then
+            echo "README sem mudanças."
+          else
+            git commit -m "Atualizando README automaticamente"
+            git push
+          fi
+
+      # O GitHub desativa workflows agendados após 60 dias sem atividade no
+      # repositório. Reativar a cada execução evita que isso aconteça de novo.
+      - name: Manter workflow ativo
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/update-readme.yml/enable"

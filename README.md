@@ -1,4 +1,4 @@
-
+<!-- PROFILE:START -->
 ```js
 import Profile from "spaxh";
 
@@ -26,3 +26,4 @@ class Skills extends Profile {
 
 ## 📌 Meus repositórios mais recentes:
 - [spaxh](https://github.com/spaxh/spaxh)
+<!-- PROFILE:END -->
