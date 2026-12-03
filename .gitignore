@@ -4,3 +4,7 @@ node_modules/
 # Package lock
 package-lock.json
 .env
+
+# Discord bot
+discord-bot/downloads/
+__pycache__/
