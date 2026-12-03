@@ -1,0 +1,16 @@
+{
+  "name": "discord-media-bot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Baixa todas as mídias de um canal do Discord e o ícone do servidor.",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node bot.mjs"
+  },
+  "dependencies": {
+    "discord.js": "^14.28.1"
+  }
+}

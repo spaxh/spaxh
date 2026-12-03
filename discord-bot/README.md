@@ -7,12 +7,12 @@ Baixa todas as mídias (anexos) de um canal e o ícone do servidor.
 1. Crie um bot em https://discord.com/developers/applications
 2. Na aba **Bot**, ative **Message Content Intent**.
 3. Convide o bot ao servidor com as permissões **Ver canais** e **Ler histórico de mensagens**.
-4. Instale e rode:
+4. Instale e rode (Node.js 18+):
 
 ```bash
-pip install -r requirements.txt
+npm install
 export DISCORD_TOKEN="seu_token_aqui"
-python bot.py
+npm start
 ```
 
 ## Uso
