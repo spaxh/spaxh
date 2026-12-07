@@ -23,11 +23,11 @@ class Skills extends Profile {
 ```
 
 ## 📌 Meus repositórios mais recentes:
-- [spaxh](https://github.com/spaxh/spaxh) `JavaScript`
 - [doom-discord-bot](https://github.com/spaxh/doom-discord-bot) `JavaScript` — Discord bot that runs the original Doom engine natively (doomgeneric) and streams the game as GIFs. English + Português.
+- [spaxh](https://github.com/spaxh/spaxh) `JavaScript`
 - [scarlett-polycheira-bot](https://github.com/spaxh/scarlett-polycheira-bot) `JavaScript` — Scarlett Polycheira: a anfitriã aconchegante do Home no Discord. Conversa com IA, sala viva o ano todo, pescaria, rádio lofi e tudo em pixel art.
 - [digitador-plus](https://github.com/spaxh/digitador-plus) `JavaScript` — 🔓 Chrome/Edge extension: allow copy & right-click on protected sites, force paste, human-like auto typer and send to ChatGPT/Claude/Gemini. 51 languages, MV3, no limits.
 - [discord-bot-bug-bounty](https://github.com/spaxh/discord-bot-bug-bounty) — Bug Bounty de discord.gg/one: regras, recompensas e formulários para denunciar erros e falhas de segurança
 
-<sub>Atualizado automaticamente em 06/12/2026, 08:03 (horário de Brasília).</sub>
+<sub>Atualizado automaticamente em 07/12/2026, 09:18 (horário de Brasília).</sub>
 <!-- PROFILE:END -->
